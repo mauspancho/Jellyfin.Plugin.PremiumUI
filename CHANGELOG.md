@@ -409,3 +409,18 @@ Todas las versiones siguen `MAJOR.MINOR.PATCH.BUILD`, el formato de Jellyfin.
 ### Notas
 
 - Solo afecta a las filas de recién agregados; el resto de carruseles nativos conserva su comportamiento.
+
+## 0.31.0 — Marca de la barra superior
+
+### Añadido
+
+- Nueva sección "Marca" en la configuración del plugin para personalizar la barra superior de Jellyfin.
+- Icono personalizado con subida desde el panel: 256 × 256 px, PNG/JPG/WebP de hasta 8 MB. La imagen se recorta al centro, se optimiza a WebP y se guarda en la configuración; el bootstrap la entrega al frontend y sustituye el icono nativo.
+- Nombre personalizado de hasta 48 caracteres que sustituye el nombre del servidor. Vacío conserva el nombre nativo.
+- La marca se aplica al instante al guardar, se mantiene al navegar entre Inicio, Bibliotecas y Detalles y se restaura el valor nativo al vaciar los campos o desactivar el plugin.
+- El backend valida el logo (solo data URLs PNG/JPEG/WebP, base64 válido y tamaño máximo) y normaliza el título (espacios colapsados y máximo 48 caracteres).
+
+### Notas
+
+- El icono se guarda dentro de la configuración como data URL optimizada; no se crean archivos sueltos ni se modifica Jellyfin Web.
+- Si React vuelve a pintar la cabecera al navegar, un `MutationObserver` reaplica el icono y el nombre sin parpadeos ni sondeos.

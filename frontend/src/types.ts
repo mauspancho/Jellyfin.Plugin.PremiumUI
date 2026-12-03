@@ -45,6 +45,11 @@ export interface StudioDto {
     ImageTags?: Record<string, string>;
 }
 
+export interface BrandingConfig {
+    logo: string;
+    title: string;
+}
+
 export interface DetailsConfig {
     enabled: boolean;
     backdrop: boolean;
@@ -67,6 +72,7 @@ export interface PremiumUiConfig {
     enabled: boolean;
     design: DesignConfig;
     home: HomeConfig;
+    branding?: BrandingConfig;
     details: DetailsConfig;
     performance: PerformanceConfig;
 }

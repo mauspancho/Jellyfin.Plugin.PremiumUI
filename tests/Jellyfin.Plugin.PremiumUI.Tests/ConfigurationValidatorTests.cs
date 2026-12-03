@@ -29,6 +29,8 @@ public class ConfigurationValidatorTests
         Assert.Equal(12, result.Home.ItemsPerSection);
         Assert.Equal(12, result.Home.RecommendationsCount);
         Assert.Equal(16, result.Home.RecentlyAddedCount);
+        Assert.Equal(string.Empty, result.Branding.Logo);
+        Assert.Equal(string.Empty, result.Branding.Title);
         Assert.Equal(10, result.Performance.CacheMinutes);
         Assert.Equal("auto", result.Performance.ReducedMotion);
         Assert.Equal(ConfigurationValidator.SectionIds, result.Home.SectionOrder);
@@ -164,6 +166,58 @@ public class ConfigurationValidatorTests
         Assert.Equal(4, low.Home.RecentlyAddedCount);
         Assert.Equal(30, high.Home.RecentlyAddedCount);
         Assert.Equal(16, zero.Home.RecentlyAddedCount);
+    }
+
+    [Fact]
+    public void Normalize_BrandTitle_CollapsesWhitespaceAndCapsAtLimit()
+    {
+        var result = ConfigurationValidator.Normalize(new PluginConfiguration
+        {
+            Branding = new BrandingOptions { Title = "  Mi   Servidor\nPremium  " }
+        });
+        var longTitle = ConfigurationValidator.Normalize(new PluginConfiguration
+        {
+            Branding = new BrandingOptions { Title = new string('a', 80) }
+        });
+
+        Assert.Equal("Mi Servidor Premium", result.Branding.Title);
+        Assert.Equal(ConfigurationValidator.MaxBrandTitleLength, longTitle.Branding.Title.Length);
+    }
+
+    [Fact]
+    public void Normalize_BrandLogo_AcceptsOnlySmallImageDataUrls()
+    {
+        const string valid = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+
+        var accepted = ConfigurationValidator.Normalize(new PluginConfiguration
+        {
+            Branding = new BrandingOptions { Logo = valid }
+        });
+        var external = ConfigurationValidator.Normalize(new PluginConfiguration
+        {
+            Branding = new BrandingOptions { Logo = "https://example.com/logo.png" }
+        });
+        var script = ConfigurationValidator.Normalize(new PluginConfiguration
+        {
+            Branding = new BrandingOptions { Logo = "data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=" }
+        });
+        var invalidBase64 = ConfigurationValidator.Normalize(new PluginConfiguration
+        {
+            Branding = new BrandingOptions { Logo = "data:image/png;base64,no-es-base64!" }
+        });
+        var oversized = ConfigurationValidator.Normalize(new PluginConfiguration
+        {
+            Branding = new BrandingOptions
+            {
+                Logo = "data:image/png;base64," + new string('A', ConfigurationValidator.MaxBrandLogoLength)
+            }
+        });
+
+        Assert.Equal(valid, accepted.Branding.Logo);
+        Assert.Equal(string.Empty, external.Branding.Logo);
+        Assert.Equal(string.Empty, script.Branding.Logo);
+        Assert.Equal(string.Empty, invalidBase64.Branding.Logo);
+        Assert.Equal(string.Empty, oversized.Branding.Logo);
     }
 
     [Fact]

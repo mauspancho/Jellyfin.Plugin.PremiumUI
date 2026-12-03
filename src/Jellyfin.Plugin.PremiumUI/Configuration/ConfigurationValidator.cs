@@ -69,6 +69,16 @@ public static class ConfigurationValidator
     public const int MaxStudioSections = 40;
 
     /// <summary>
+    /// Maximum length of the custom header title.
+    /// </summary>
+    public const int MaxBrandTitleLength = 48;
+
+    /// <summary>
+    /// Maximum length of the custom logo data URL (about 512 KB of image).
+    /// </summary>
+    public const int MaxBrandLogoLength = 700_000;
+
+    /// <summary>
     /// Normalizes the supplied configuration, returning a new validated instance.
     /// </summary>
     /// <param name="input">Configuration received from the API or the XML file.</param>
@@ -81,6 +91,7 @@ public static class ConfigurationValidator
         {
             SchemaVersion = CurrentSchemaVersion,
             General = NormalizeGeneral(source.General),
+            Branding = NormalizeBranding(source.Branding),
             Design = NormalizeDesign(source.Design),
             Home = NormalizeHome(source.Home, source.SchemaVersion),
             Details = NormalizeDetails(source.Details),
@@ -97,6 +108,79 @@ public static class ConfigurationValidator
             EnableHome = source.EnableHome,
             EnableDetails = source.EnableDetails
         };
+    }
+
+    /// <summary>
+    /// Normalizes the custom branding. The logo must be a small PNG, JPEG or
+    /// WebP data URL; anything else keeps the native Jellyfin icon.
+    /// </summary>
+    private static BrandingOptions NormalizeBranding(BrandingOptions? input)
+    {
+        var source = input ?? new BrandingOptions();
+
+        return new BrandingOptions
+        {
+            Logo = NormalizeBrandLogo(source.Logo),
+            Title = NormalizeBrandTitle(source.Title)
+        };
+    }
+
+    private static string NormalizeBrandLogo(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
+
+        var logo = value.Trim();
+
+        if (logo.Length > MaxBrandLogoLength)
+        {
+            return string.Empty;
+        }
+
+        string[] prefixes =
+        [
+            "data:image/png;base64,",
+            "data:image/jpeg;base64,",
+            "data:image/webp;base64,"
+        ];
+
+        var prefix = prefixes.FirstOrDefault(candidate => logo.StartsWith(candidate, StringComparison.OrdinalIgnoreCase));
+
+        if (prefix is null)
+        {
+            return string.Empty;
+        }
+
+        var payload = logo[prefix.Length..];
+
+        if (payload.Length == 0)
+        {
+            return string.Empty;
+        }
+
+        // Evita guardar texto arbitrario: la carga debe ser base64 válida.
+        if (!Convert.TryFromBase64String(payload, new byte[(payload.Length * 3 / 4) + 4], out _))
+        {
+            return string.Empty;
+        }
+
+        return logo;
+    }
+
+    private static string NormalizeBrandTitle(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.Empty;
+        }
+
+        var title = string.Join(' ', value.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
+
+        return title.Length > MaxBrandTitleLength
+            ? title[..MaxBrandTitleLength].TrimEnd()
+            : title;
     }
 
     private static DesignOptions NormalizeDesign(DesignOptions? input)

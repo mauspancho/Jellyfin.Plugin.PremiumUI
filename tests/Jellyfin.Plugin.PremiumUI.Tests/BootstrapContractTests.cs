@@ -32,6 +32,7 @@ public class BootstrapContractTests
                 16,
                 ["Disney", "Marvel"],
                 []),
+            new BrandingBootstrapDto("data:image/png;base64,AA==", "Mi Servidor"),
             new DetailsBootstrapDto(true, true, true, true, true),
             new PerformanceBootstrapDto(true, true, 10, "auto"));
 
@@ -57,6 +58,8 @@ public class BootstrapContractTests
         Assert.Equal(12, root.GetProperty("home").GetProperty("itemsPerSection").GetInt32());
         Assert.Equal(12, root.GetProperty("home").GetProperty("recommendationsCount").GetInt32());
         Assert.Equal(16, root.GetProperty("home").GetProperty("recentlyAddedCount").GetInt32());
+        Assert.Equal("data:image/png;base64,AA==", root.GetProperty("branding").GetProperty("logo").GetString());
+        Assert.Equal("Mi Servidor", root.GetProperty("branding").GetProperty("title").GetString());
         Assert.Equal(
             ["Disney", "Marvel"],
             root.GetProperty("home").GetProperty("studioSections").EnumerateArray().Select(e => e.GetString()!).ToArray());

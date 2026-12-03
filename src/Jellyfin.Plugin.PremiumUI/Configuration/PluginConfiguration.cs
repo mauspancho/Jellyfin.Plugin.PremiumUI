@@ -20,6 +20,11 @@ public sealed class PluginConfiguration : BasePluginConfiguration
     public GeneralOptions General { get; set; } = new();
 
     /// <summary>
+    /// Gets or sets the branding options (custom header logo and title).
+    /// </summary>
+    public BrandingOptions Branding { get; set; } = new();
+
+    /// <summary>
     /// Gets or sets the design options.
     /// </summary>
     public DesignOptions Design { get; set; } = new();
@@ -59,6 +64,26 @@ public sealed class GeneralOptions
     /// Gets or sets a value indicating whether the details screen is enhanced.
     /// </summary>
     public bool EnableDetails { get; set; } = true;
+}
+
+/// <summary>
+/// Branding options for the Jellyfin header: a custom square logo and a
+/// custom server title, both optional.
+/// </summary>
+public sealed class BrandingOptions
+{
+    /// <summary>
+    /// Gets or sets the custom logo as a small image data URL
+    /// (<c>data:image/png;base64,...</c>, JPEG or WebP). Empty keeps the
+    /// native Jellyfin icon.
+    /// </summary>
+    public string Logo { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the custom title shown next to the logo. Empty keeps the
+    /// server name that Jellyfin renders.
+    /// </summary>
+    public string Title { get; set; } = string.Empty;
 }
 
 /// <summary>

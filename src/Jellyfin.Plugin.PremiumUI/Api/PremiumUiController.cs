@@ -252,6 +252,9 @@ public sealed class PremiumUiController : ControllerBase
                     ? normalized.Home.Studios.ToArray()
                     : Array.Empty<string>(),
                 StudioCollections: collections),
+            Branding: new BrandingBootstrapDto(
+                normalized.Branding.Logo,
+                normalized.Branding.Title),
             Details: new DetailsBootstrapDto(
                 Enabled: normalized.General.EnableDetails,
                 Backdrop: normalized.Details.Backdrop,
@@ -275,6 +278,7 @@ public sealed class PremiumUiController : ControllerBase
 /// <param name="Enabled">Whether the plugin is enabled.</param>
 /// <param name="Design">Design options.</param>
 /// <param name="Home">Home options.</param>
+/// <param name="Branding">Custom header branding.</param>
 /// <param name="Details">Details options.</param>
 /// <param name="Performance">Performance options.</param>
 public sealed record BootstrapDto(
@@ -284,8 +288,18 @@ public sealed record BootstrapDto(
     [property: JsonPropertyName("enabled")] bool Enabled,
     [property: JsonPropertyName("design")] DesignBootstrapDto Design,
     [property: JsonPropertyName("home")] HomeBootstrapDto Home,
+    [property: JsonPropertyName("branding")] BrandingBootstrapDto Branding,
     [property: JsonPropertyName("details")] DetailsBootstrapDto Details,
     [property: JsonPropertyName("performance")] PerformanceBootstrapDto Performance);
+
+/// <summary>
+/// Custom header branding for the frontend.
+/// </summary>
+/// <param name="Logo">Small square logo as an image data URL; empty keeps the native icon.</param>
+/// <param name="Title">Custom title; empty keeps the server name.</param>
+public sealed record BrandingBootstrapDto(
+    [property: JsonPropertyName("logo")] string Logo,
+    [property: JsonPropertyName("title")] string Title);
 
 /// <summary>
 /// Design options for the frontend.

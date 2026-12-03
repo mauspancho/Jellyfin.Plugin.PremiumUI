@@ -61,6 +61,10 @@ const config = {
             }
         ]
     },
+    branding: {
+        logo: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+        title: 'Mi Servidor'
+    },
     details: {
         enabled: true,
         backdrop: true,
@@ -78,6 +82,13 @@ const config = {
 
 const dom = new JSDOM(
     `<!doctype html><html><head></head><body>
+        <header class="MuiAppBar-root">
+            <div class="MuiToolbar-root">
+                <div class="MuiStack-root">
+                    <a class="MuiButtonBase-root" href="#/"><span class="MuiButton-icon"><img src="icon-transparent.native.png" alt="" aria-hidden="true" style="max-height: 1.25em; max-width: 1.25em;"></span>Arch</a>
+                </div>
+            </div>
+        </header>
         <div id="indexPage" class="page homePage">
             <div id="homeTab" class="tabContent pageTabContent">
                 <div class="sections">
@@ -311,6 +322,14 @@ await import(pathToFileURL(new URL('../../src/Jellyfin.Plugin.PremiumUI/Web/app.
 await new Promise((resolve) => setTimeout(resolve, 500));
 
 const document = window.document;
+const brandLink = document.querySelector('header a[href="#/"]');
+assert.equal(
+    brandLink.querySelector('img').getAttribute('src'),
+    config.branding.logo,
+    'el logo personalizado sustituye al icono de Jellyfin'
+);
+assert.equal(brandLink.textContent.trim(), 'Mi Servidor', 'el nombre personalizado sustituye al del servidor');
+
 const titles = [...document.querySelectorAll('#homeTab .sections > .verticalSection > .sectionTitle')]
     .map((element) => element.textContent);
 
@@ -911,6 +930,19 @@ await new Promise((resolve) => setTimeout(resolve, 400));
 
 assert.equal(visibleCards(movieRecent).length, 10, 'al subir el número se recuperan las tarjetas ocultas');
 assert.equal(visibleCards(seriesRecent).length, 9, 'al subir el número se recuperan las tarjetas ocultas');
+
+// Sin marca personalizada, la cabecera vuelve al icono y al nombre nativos.
+config.branding = { logo: '', title: '' };
+window.PremiumUI.invalidate();
+await window.PremiumUI.refresh();
+await new Promise((resolve) => setTimeout(resolve, 400));
+
+assert.equal(
+    brandLink.querySelector('img').getAttribute('src'),
+    'icon-transparent.native.png',
+    'al quitar el logo se restaura el icono nativo'
+);
+assert.equal(brandLink.textContent.trim(), 'Arch', 'al quitar el nombre se restaura el nombre del servidor');
 
 assert.deepEqual(failures, [], 'no debe haber rechazos sin manejar');
 

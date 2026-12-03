@@ -4,6 +4,7 @@ import './styles/details.css';
 import './styles/library.css';
 
 import { ensureBootstrap } from './core/bootstrap';
+import { applyBranding, resetBranding } from './core/branding';
 import { applyDesign } from './core/config';
 import { onNavigate } from './core/router';
 import { mountDetails } from './details/details';
@@ -16,7 +17,7 @@ import type { PremiumUiConfig, PremiumUiGlobal } from './types';
 // el parche debe existir antes de que se monte Inicio.
 installLatestLimitHook();
 
-const VERSION = '0.30.0';
+const VERSION = '0.31.0';
 const LIBRARY_PAGES = ['moviesPage', 'tvshowsPage'];
 
 let current: PremiumUiConfig | null = null;
@@ -103,11 +104,13 @@ async function boot(force = false): Promise<void> {
             document.documentElement.dataset.puiState = 'disabled';
             document.documentElement.dataset.puiHome = 'off';
             document.documentElement.dataset.puiDetails = 'off';
+            resetBranding();
             return;
         }
 
         document.documentElement.dataset.puiState = 'active';
         applyDesign(config);
+        applyBranding(config);
         run();
         document.dispatchEvent(new CustomEvent('premiumui:ready', { detail: config }));
     } catch (error) {

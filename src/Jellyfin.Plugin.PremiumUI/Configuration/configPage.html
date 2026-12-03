@@ -51,6 +51,45 @@
                 </div>
             </section>
 
+            <section class="premiumUiCard" aria-labelledby="premiumUiBrandingTitle">
+                <div class="premiumUiCardHeader">
+                    <span class="material-icons" aria-hidden="true">badge</span>
+                    <div>
+                        <h2 id="premiumUiBrandingTitle">Marca</h2>
+                        <p>Icono y nombre personalizados en la barra superior de Jellyfin.</p>
+                    </div>
+                </div>
+                <div class="premiumUiGrid premiumUiGridTwo">
+                    <div class="premiumUiField">
+                        <label for="brandingTitle">Nombre del servidor</label>
+                        <input type="text" id="brandingTitle" maxlength="48" placeholder="Nombre nativo del servidor" autocomplete="off">
+                        <p class="premiumUiHint">Sustituye el nombre que aparece junto al icono. Vacío conserva el nombre del servidor. Máximo 48 caracteres.</p>
+                    </div>
+                    <div class="premiumUiField">
+                        <span class="premiumUiFieldLabel">Icono de la barra superior</span>
+                        <div class="premiumUiLogoRow">
+                            <div class="premiumUiLogoPreview" id="brandingLogoPreview" data-empty="on" aria-hidden="true">
+                                <img id="brandingLogoImage" alt="" hidden>
+                                <span class="material-icons">image</span>
+                            </div>
+                            <div class="premiumUiLogoActions">
+                                <label class="premiumUiButton premiumUiButtonGhost" for="brandingLogoFile">
+                                    <span class="material-icons" aria-hidden="true">upload</span>
+                                    Subir imagen
+                                </label>
+                                <input type="file" id="brandingLogoFile" class="premiumUiFileInput"
+                                       accept="image/png,image/jpeg,image/webp">
+                                <button type="button" class="premiumUiButton premiumUiButtonGhost" id="brandingLogoRemove" disabled>
+                                    <span class="material-icons" aria-hidden="true">delete</span>
+                                    Quitar
+                                </button>
+                            </div>
+                        </div>
+                        <p class="premiumUiHint">256 × 256 px (cuadrada). PNG, JPG o WebP de hasta 8 MB. Se recorta al centro y se optimiza automáticamente; se recomienda fondo transparente. Vacío conserva el icono de Jellyfin.</p>
+                    </div>
+                </div>
+            </section>
+
             <section class="premiumUiCard" aria-labelledby="premiumUiDesignTitle">
                 <div class="premiumUiCardHeader">
                     <span class="material-icons" aria-hidden="true">palette</span>
@@ -502,7 +541,8 @@
         }
 
         .premiumUiField select,
-        .premiumUiField input[type="number"] {
+        .premiumUiField input[type="number"],
+        .premiumUiField input[type="text"] {
             width: 100%;
             padding: 10px 12px;
             border: 1px solid var(--pui-border);
@@ -510,6 +550,77 @@
             background: rgba(0, 0, 0, 0.3);
             color: var(--pui-text);
             font: inherit;
+        }
+
+        .premiumUiFieldLabel {
+            color: var(--pui-muted);
+            font-size: 0.82rem;
+        }
+
+        .premiumUiLogoRow {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .premiumUiLogoPreview {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: 88px;
+            height: 88px;
+            flex: 0 0 88px;
+            border: 1px dashed var(--pui-border);
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            color: var(--pui-muted);
+            overflow: hidden;
+        }
+
+        .premiumUiLogoPreview[data-empty="off"] {
+            border-style: solid;
+            background:
+                linear-gradient(45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%) 0 0 / 16px 16px,
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 25%, transparent 25%) 0 0 / 16px 16px;
+        }
+
+        .premiumUiLogoPreview .material-icons {
+            font-size: 30px;
+        }
+
+        .premiumUiLogoPreview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .premiumUiLogoPreview img[hidden] {
+            display: none;
+        }
+
+        .premiumUiLogoActions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .premiumUiFileInput {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .premiumUiButton:disabled {
+            opacity: 0.4;
+            cursor: default;
+            filter: none;
         }
 
         .premiumUiField input[type="range"] {
@@ -1060,6 +1171,7 @@
                 gradientDirection: 'bottom',
                 gradientColor: '',
                 schemaVersion: 0,
+                logo: '',
                 studioNames: [],
                 studios: [],
                 groups: [],
@@ -1079,6 +1191,100 @@
                     raw = fallback;
                 }
                 return Math.min(max, Math.max(min, raw));
+            }
+
+            var LOGO_SIZE = 256;
+            var LOGO_MAX_BYTES = 700000;
+            var LOGO_MAX_FILE = 8 * 1024 * 1024;
+
+            function renderBranding() {
+                var image = byId('brandingLogoImage');
+                var preview = byId('brandingLogoPreview');
+                var remove = byId('brandingLogoRemove');
+                var hasLogo = typeof state.logo === 'string' && /^data:image\//.test(state.logo);
+
+                if (hasLogo) {
+                    image.src = state.logo;
+                    image.hidden = false;
+                    preview.setAttribute('data-empty', 'off');
+                } else {
+                    image.removeAttribute('src');
+                    image.hidden = true;
+                    preview.setAttribute('data-empty', 'on');
+                }
+
+                if (remove) {
+                    remove.disabled = !hasLogo;
+                }
+            }
+
+            /**
+             * Recorta la imagen al centro en un cuadrado de 256×256 y la guarda
+             * como data URL WebP (o PNG si el navegador no puede codificar WebP).
+             * Así la configuración y el bootstrap no arrastran imágenes enormes.
+             */
+            function loadBrandLogo(file) {
+                if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
+                    setStatus('El icono debe ser PNG, JPG o WebP.');
+                    return;
+                }
+
+                if (file.size > LOGO_MAX_FILE) {
+                    setStatus('La imagen supera los 8 MB.');
+                    return;
+                }
+
+                var reader = new FileReader();
+                reader.onload = function () {
+                    var image = new Image();
+                    image.onload = function () {
+                        var canvas = document.createElement('canvas');
+                        canvas.width = LOGO_SIZE;
+                        canvas.height = LOGO_SIZE;
+                        var context = canvas.getContext('2d');
+
+                        if (!context) {
+                            setStatus('No se pudo procesar la imagen.');
+                            return;
+                        }
+
+                        context.clearRect(0, 0, LOGO_SIZE, LOGO_SIZE);
+                        var scale = Math.max(LOGO_SIZE / image.width, LOGO_SIZE / image.height);
+                        var width = image.width * scale;
+                        var height = image.height * scale;
+                        context.drawImage(
+                            image,
+                            (LOGO_SIZE - width) / 2,
+                            (LOGO_SIZE - height) / 2,
+                            width,
+                            height
+                        );
+
+                        var data = canvas.toDataURL('image/webp', 0.9);
+                        if (data.indexOf('data:image/webp') !== 0) {
+                            data = canvas.toDataURL('image/png');
+                        }
+                        if (data.length > LOGO_MAX_BYTES) {
+                            data = canvas.toDataURL('image/webp', 0.7);
+                        }
+                        if (data.length > LOGO_MAX_BYTES) {
+                            setStatus('El icono es demasiado complejo; prueba una imagen más simple.');
+                            return;
+                        }
+
+                        state.logo = data;
+                        renderBranding();
+                        setStatus('Icono listo. Guarda la configuración para aplicarlo.');
+                    };
+                    image.onerror = function () {
+                        setStatus('No se pudo leer la imagen.');
+                    };
+                    image.src = reader.result;
+                };
+                reader.onerror = function () {
+                    setStatus('No se pudo leer el archivo.');
+                };
+                reader.readAsDataURL(file);
             }
 
             function normalizeName(value) {
@@ -1712,6 +1918,7 @@
 
             function applyConfig(config) {
                 var general = config.General || {};
+                var branding = config.Branding || {};
                 var design = config.Design || {};
                 var home = config.Home || {};
                 var details = config.Details || {};
@@ -1720,6 +1927,10 @@
                 setChecked('generalEnabled', general.Enabled !== false);
                 setChecked('generalHome', general.EnableHome !== false);
                 setChecked('generalDetails', general.EnableDetails !== false);
+
+                state.logo = typeof branding.Logo === 'string' ? branding.Logo : '';
+                setValue('brandingTitle', branding.Title || '');
+                renderBranding();
 
                 setValue('designTheme', design.Theme || 'cinema');
                 setValue('designCardSize', design.CardSize || 'medium');
@@ -1780,6 +1991,10 @@
                         Enabled: byId('generalEnabled').checked,
                         EnableHome: byId('generalHome').checked,
                         EnableDetails: byId('generalDetails').checked
+                    },
+                    Branding: {
+                        Logo: state.logo,
+                        Title: String(byId('brandingTitle').value || '').trim()
                     },
                     Design: {
                         Theme: byId('designTheme').value,
@@ -1905,7 +2120,7 @@
                 ApiClient.updatePluginConfiguration(PLUGIN_ID, collectConfig()).then(function (result) {
                     Dashboard.processPluginConfigurationUpdateResult(result);
                     Dashboard.hideLoadingMsg();
-                    setStatus('Guardado. Se aplica al volver a Inicio o Detalles.');
+                    setStatus('Guardado y aplicado.');
                     applySavedConfig();
                     loadDiagnostics();
                 }).catch(function () {
@@ -1983,6 +2198,21 @@
 
             function bind() {
                 byId('premiumUiSave').addEventListener('click', saveConfig);
+
+                byId('brandingLogoFile').addEventListener('change', function () {
+                    var file = this.files && this.files[0];
+                    this.value = '';
+
+                    if (file) {
+                        loadBrandLogo(file);
+                    }
+                });
+
+                byId('brandingLogoRemove').addEventListener('click', function () {
+                    state.logo = '';
+                    renderBranding();
+                    setStatus('Icono nativo restaurado. Guarda para aplicarlo.');
+                });
 
                 var filter = byId('homeStudiosFilter');
 

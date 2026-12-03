@@ -223,6 +223,10 @@ La fila nativa de accesos a las bibliotecas ("Mis contenidos" en español de Esp
 
 El check "Recomendaciones" crea una fila propia del plugin (no reemplaza ninguna fila nativa) con películas y series sugeridas para el usuario de la sesión. La lista se pide a `Items/Suggestions` con su `userId`; si el usuario acaba de crearse, no tiene historial o la API no devuelve resultados, el plugin consulta `Items?SortBy=Random&IncludeItemTypes=Movie,Series` sobre toda la biblioteca, de modo que la fila siempre tiene contenido si hay títulos con imagen. Las tarjetas llevan póster (o `Thumb` como respaldo), título, año y duración, abren la ficha del título y comparten el hover de acento de Inicio. La fila no muestra barra de desplazamiento inferior: usa los mismos botones laterales que Películas y Series (chevrons en la esquina superior derecha), que avanzan un 80 % del ancho visible, se deshabilitan en los extremos y se ocultan si no hay desbordamiento; el desplazamiento nativo con rueda, trackpad, teclado y gesto táctil sigue funcionando. La respuesta se guarda en memoria con el TTL de "Caché" por usuario y número de elementos; no hay polling ni peticiones fuera de ese intervalo, las imágenes usan carga diferida y con movimiento reducido se desactiva la elevación. Si ambas peticiones fallan, la fila se retira para no dejar un hueco. La fila aparece al final del orden por defecto y se puede mover como cualquier otra sección.
 
+### Marca de la barra superior
+
+La sección "Marca" del panel sustituye el icono y el nombre que Jellyfin muestra en la barra superior. El icono se sube desde el propio panel y debe ser **cuadrado, 256 × 256 px**, en PNG, JPG o WebP (hasta 8 MB); la imagen se recorta al centro y se optimiza a WebP antes de guardarse. El nombre admite hasta 48 caracteres y sustituye al nombre del servidor. Dejar cualquiera de los dos vacío conserva el valor nativo. La marca se guarda en la configuración (`Branding.Logo` como data URL y `Branding.Title`), viaja en el bootstrap y se aplica al instante al guardar; un `MutationObserver` la reaplica si React vuelve a pintar la cabecera al navegar.
+
 ### Recién agregados
 
 Las filas nativas "Agregado recientemente en Películas" y "Agregado recientemente en Series" tienen su propio número de tarjetas. Jellyfin pide siempre 16 a `/Items/Latest`; el plugin eleva esa petición a 30 y oculta en el DOM el excedente con la clase `pui-card-trimmed`, sin borrar nodos. Por eso el ajuste "Tarjetas en agregado recientemente" (4–30, 16 por defecto) se aplica al instante desde el panel, tanto al bajar como al subir el número, y no afecta a los demás carruseles.
@@ -231,6 +235,8 @@ Las filas nativas "Agregado recientemente en Películas" y "Agregado recientemen
 
 | Opción | Valores | Efecto en la interfaz |
 |---|---|---|
+| Icono de la barra superior | PNG/JPG/WebP 256 × 256 px | Sustituye el icono de Jellyfin en la cabecera; se recorta al centro y se optimiza. Vacío conserva el nativo |
+| Nombre de la barra superior | texto de hasta 48 caracteres | Sustituye el nombre del servidor junto al icono. Vacío conserva el nombre nativo |
 | Tema | `cinema`, `midnight`, `amoled`, `contrast`, `noir`, `aurora`, `ember` | Paleta completa: acento, superficies, bordes, radios, sombra y halo del hero |
 | Color de acento | tema o `#rrggbb` | Sustituye el acento del tema en bordes, botones e indicadores; el contraste del texto se calcula solo |
 | Color de la sombra | tema o `#rrggbb` | Tiñe la sombra de todas las tarjetas (Inicio, Bibliotecas, búsqueda, colecciones y Detalles) sin cambiar los desplazamientos ni el anillo del tema |
