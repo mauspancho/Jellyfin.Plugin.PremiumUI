@@ -105,6 +105,7 @@ function applyHeader(
 
     const color = parseHex(value);
     root.dataset.puiHeaderColor = color ? 'custom' : 'auto';
+    root.dataset.puiHeaderContrast = color?.contrast === '#0b0b0b' ? 'dark' : 'light';
 
     if (!color) {
         root.style.removeProperty('--pui-header-rgb');

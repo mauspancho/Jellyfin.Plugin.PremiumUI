@@ -233,6 +233,12 @@ html[data-premiumui][data-pui-header='floating'][data-pui-header-color='custom']
     color: var(--pui-header-fg, #ffffff) !important;
 }
 
+/* Con una barra clara el icono nativo (blanco) se perdería: se convierte en
+ * una silueta oscura. Un logo personalizado no se toca. */
+html[data-premiumui][data-pui-header='floating'][data-pui-header-contrast='dark']:not([data-pui-state='disabled']) header.MuiAppBar-root a[href='#/'] img:not([data-pui-brand-logo='on']) {
+    filter: brightness(0) saturate(100%);
+}
+
 /* La barra flotante gana algo de aire lateral; el padding nativo (52 px) es
  * demasiado grande cuando la barra ya está separada de las orillas. */
 html[data-premiumui][data-pui-header='floating']:not([data-pui-state='disabled']) header.MuiAppBar-root .MuiToolbar-root {

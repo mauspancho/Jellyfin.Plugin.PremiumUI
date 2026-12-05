@@ -12,8 +12,8 @@
         "changelog": "- Nueva subseccion \"Barra superior\" en Diseno: la cabecera se puede mostrar flotante, separada del borde superior y con esquinas redondeadas.\n- Transparencia de la barra configurable (0-100, 30 % por defecto) con fondo de cristal y desenfoque.\n- Color de la barra configurable; vacio usa la superficie del tema y el texto ajusta su contraste automaticamente.\n- El espaciador nativo crece con la barra para que el contenido nunca quede tapado; al desactivarla vuelve la barra fija nativa.",
         "targetAbi": "12.4.0.0",
         "sourceUrl": "https://github.com/mauspancho/Jellyfin.Plugin.PremiumUI/releases/download/v0.32.0/Jellyfin.PremiumUI_0.32.0.0.zip",
-        "checksum": "5be1605e0a99434820e9ee001ab5155a",
-        "timestamp": "2026-12-05T01:30:27Z"
+        "checksum": "e2d5a160f9a4c34a53924de40563cf5e",
+        "timestamp": "2026-12-05T01:33:09Z"
       },
       {
         "version": "0.31.0.0",

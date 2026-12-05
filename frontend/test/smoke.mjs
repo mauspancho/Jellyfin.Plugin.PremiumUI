@@ -391,6 +391,7 @@ assert.equal(document.documentElement.style.getPropertyValue('--pui-accent-contr
 assert.equal(document.documentElement.style.getPropertyValue('--pui-accent-rgb'), '122, 162, 255');
 assert.equal(document.documentElement.dataset.puiHeader, 'floating');
 assert.equal(document.documentElement.dataset.puiHeaderColor, 'custom');
+assert.equal(document.documentElement.dataset.puiHeaderContrast, 'light');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-transparency'), '0.3');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-rgb'), '14, 17, 24');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-fg'), '#ffffff');
@@ -963,6 +964,7 @@ await new Promise((resolve) => setTimeout(resolve, 300));
 
 assert.equal(document.documentElement.dataset.puiHeader, 'off');
 assert.equal(document.documentElement.dataset.puiHeaderColor, 'custom');
+assert.equal(document.documentElement.dataset.puiHeaderContrast, 'dark');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-transparency'), '1');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-rgb'), '245, 245, 245');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-fg'), '#0b0b0b');
