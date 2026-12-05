@@ -11,6 +11,9 @@ export interface DesignConfig {
     backgroundGradient: boolean;
     backgroundGradientDirection: string;
     backgroundGradientColor: string;
+    headerFloating?: boolean;
+    headerTransparency?: number;
+    headerColor?: string;
 }
 
 export interface StudioCollection {

@@ -55,6 +55,17 @@
     --pui-surface-strong: rgba(var(--pui-surface-strong-rgb), var(--pui-surface-strong-alpha));
     --pui-scrim: rgba(var(--pui-shade-rgb), var(--pui-scrim-alpha));
     --pui-bg: rgb(var(--pui-shade-rgb));
+
+    /* Barra superior: por defecto flota separada del borde. El color sale de
+     * la superficie del tema salvo que el panel publique `--pui-header-rgb`.
+     * `--pui-header-alpha` convierte la transparencia configurada (0 = opaca,
+     * 1 = cristal) en el alfa del fondo. */
+    --pui-header-transparency: 0.3;
+    --pui-header-alpha: calc(1 - var(--pui-header-transparency));
+    --pui-header-rgb: var(--pui-surface-rgb);
+    --pui-header-height: 48px;
+    --pui-header-offset: 12px;
+    --pui-header-gap: 10px;
 }
 
 html[data-pui-theme='midnight'] {
@@ -185,6 +196,64 @@ html[data-premiumui]:not([data-pui-state='disabled'])[data-pui-bg='on'] body:not
  * la sombra las calcula el frontend a partir de la configuración. */
 html[data-premiumui]:not([data-pui-state='disabled'])[data-pui-bg-gradient='on'] body:not(.dashboardDocument) .backgroundContainer:not(.backgroundContainer-transparent):not(.withBackdrop) {
     background-image: var(--pui-app-bg-image) !important;
+}
+
+/* ---------- Barra superior flotante ----------
+ * Jellyfin 12.4 dibuja la cabecera como un AppBar fijo de 48 px pegado al
+ * borde superior. En modo flotante se separa con `top`/`left`/`right`, se le
+ * dan esquinas redondeadas, fondo semitransparente con desenfoque y una sombra
+ * suave. El hueco que deja lo rellena el espaciador nativo que Jellyfin coloca
+ * justo después del `header` (48 px), de modo que el contenido nunca queda
+ * tapado y el layout no se desplaza.
+ *
+ * Todo está condicionado a `data-pui-header="floating"`: al desactivarlo se
+ * restauran exactamente el tamaño y la posición nativos. */
+html[data-premiumui][data-pui-header='floating']:not([data-pui-state='disabled']) header.MuiAppBar-root {
+    top: var(--pui-header-offset);
+    right: var(--pui-header-offset);
+    left: var(--pui-header-offset);
+    width: auto !important;
+    border: 0;
+    border-radius: var(--pui-radius-lg);
+    background-color: rgba(var(--pui-header-rgb), var(--pui-header-alpha)) !important;
+    box-shadow:
+        inset 0 0 0 1px var(--pui-border),
+        0 16px 38px rgba(0, 0, 0, 0.38);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    transition:
+        background-color var(--pui-transition) ease,
+        color var(--pui-transition) ease;
+}
+
+/* Solo se fuerza el color del texto cuando el panel eligió un color propio;
+ * así el modo automático conserva el color nativo (o el de contraste del
+ * fondo personalizado). */
+html[data-premiumui][data-pui-header='floating'][data-pui-header-color='custom']:not([data-pui-state='disabled']) header.MuiAppBar-root {
+    color: var(--pui-header-fg, #ffffff) !important;
+}
+
+/* La barra flotante gana algo de aire lateral; el padding nativo (52 px) es
+ * demasiado grande cuando la barra ya está separada de las orillas. */
+html[data-premiumui][data-pui-header='floating']:not([data-pui-state='disabled']) header.MuiAppBar-root .MuiToolbar-root {
+    padding-right: clamp(14px, 1.8vw, 26px) !important;
+    padding-left: clamp(14px, 1.8vw, 26px) !important;
+}
+
+/* El espaciador que Jellyfin pinta bajo la cabecera fija debe crecer lo mismo
+ * que la barra flotante (alto + separación superior + hueco inferior) para que
+ * `main` empiece por debajo y nada quede oculto. */
+html[data-premiumui][data-pui-header='floating']:not([data-pui-state='disabled']) header.MuiAppBar-root + div[aria-hidden='true'] {
+    height: calc(
+        var(--pui-header-height) + var(--pui-header-offset) + var(--pui-header-gap)
+    ) !important;
+}
+
+@media (max-width: 720px) {
+    html[data-premiumui] {
+        --pui-header-offset: 8px;
+        --pui-header-gap: 8px;
+    }
 }
 
 html[data-pui-motion='reduce'] *,

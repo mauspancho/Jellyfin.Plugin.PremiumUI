@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "0.32.0.0",
+        "changelog": "- Nueva subseccion \"Barra superior\" en Diseno: la cabecera se puede mostrar flotante, separada del borde superior y con esquinas redondeadas.\n- Transparencia de la barra configurable (0-100, 30 % por defecto) con fondo de cristal y desenfoque.\n- Color de la barra configurable; vacio usa la superficie del tema y el texto ajusta su contraste automaticamente.\n- El espaciador nativo crece con la barra para que el contenido nunca quede tapado; al desactivarla vuelve la barra fija nativa.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/mauspancho/Jellyfin.Plugin.PremiumUI/releases/download/v0.32.0/Jellyfin.PremiumUI_0.32.0.0.zip",
+        "checksum": "5be1605e0a99434820e9ee001ab5155a",
+        "timestamp": "2026-12-05T01:30:27Z"
+      },
+      {
         "version": "0.31.0.0",
         "changelog": "- Nueva seccion \"Marca\" en el panel: icono y nombre personalizados para la barra superior de Jellyfin.\n- El icono se sube desde el panel (256 x 256 px, PNG/JPG/WebP), se recorta al centro y se optimiza; vacio conserva el icono nativo.\n- El nombre del servidor se puede sustituir por uno propio de hasta 48 caracteres; vacio conserva el nombre nativo.\n- La marca se aplica al instante al guardar y se mantiene al navegar entre Inicio, Bibliotecas y Detalles.",
         "targetAbi": "12.4.0.0",

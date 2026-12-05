@@ -233,7 +233,10 @@ public sealed class PremiumUiController : ControllerBase
                 normalized.Design.BackgroundColor,
                 normalized.Design.BackgroundGradient,
                 normalized.Design.BackgroundGradientDirection,
-                normalized.Design.BackgroundGradientColor),
+                normalized.Design.BackgroundGradientColor,
+                normalized.Design.HeaderFloating,
+                normalized.Design.HeaderTransparency,
+                normalized.Design.HeaderColor),
             Home: new HomeBootstrapDto(
                 Enabled: normalized.General.EnableHome,
                 HeroEnabled: normalized.Home.HeroEnabled,
@@ -316,6 +319,9 @@ public sealed record BrandingBootstrapDto(
 /// <param name="BackgroundGradient">Whether the custom background is painted as a gradient.</param>
 /// <param name="BackgroundGradientDirection">Gradient direction or radial origin identifier.</param>
 /// <param name="BackgroundGradientColor">Optional second gradient color (#rrggbb), empty for a derived shade.</param>
+/// <param name="HeaderFloating">Whether the top bar floats detached from the top edge.</param>
+/// <param name="HeaderTransparency">Top bar transparency percentage (0-100).</param>
+/// <param name="HeaderColor">Optional top bar color override (#rrggbb), empty for the theme surface.</param>
 public sealed record DesignBootstrapDto(
     [property: JsonPropertyName("theme")] string Theme,
     [property: JsonPropertyName("transparency")] int Transparency,
@@ -328,7 +334,10 @@ public sealed record DesignBootstrapDto(
     [property: JsonPropertyName("backgroundColor")] string BackgroundColor,
     [property: JsonPropertyName("backgroundGradient")] bool BackgroundGradient,
     [property: JsonPropertyName("backgroundGradientDirection")] string BackgroundGradientDirection,
-    [property: JsonPropertyName("backgroundGradientColor")] string BackgroundGradientColor);
+    [property: JsonPropertyName("backgroundGradientColor")] string BackgroundGradientColor,
+    [property: JsonPropertyName("headerFloating")] bool HeaderFloating,
+    [property: JsonPropertyName("headerTransparency")] int HeaderTransparency,
+    [property: JsonPropertyName("headerColor")] string HeaderColor);
 
 /// <summary>
 /// Home options for the frontend.

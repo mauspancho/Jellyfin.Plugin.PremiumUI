@@ -199,7 +199,10 @@ public static class ConfigurationValidator
             BackgroundColor = NormalizeColor(source.BackgroundColor),
             BackgroundGradient = source.BackgroundGradient,
             BackgroundGradientDirection = Canonical(source.BackgroundGradientDirection, BackgroundGradientDirections, "bottom"),
-            BackgroundGradientColor = NormalizeColor(source.BackgroundGradientColor)
+            BackgroundGradientColor = NormalizeColor(source.BackgroundGradientColor),
+            HeaderFloating = source.HeaderFloating,
+            HeaderTransparency = Clamp(source.HeaderTransparency, 0, 100),
+            HeaderColor = NormalizeColor(source.HeaderColor)
         };
     }
 

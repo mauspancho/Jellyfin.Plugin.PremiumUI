@@ -32,6 +32,7 @@ export function applyDesign(config: PremiumUiConfig): void {
 
     applyAccent(root, design.accentColor);
     applyShadowColor(root, design.shadowColor);
+    applyHeader(root, design.headerFloating, design.headerTransparency, design.headerColor);
     applyBackgroundColor(
         root,
         design.backgroundColor,
@@ -79,6 +80,40 @@ function applyShadowColor(root: HTMLElement, value: string | undefined): void {
     }
 
     root.style.setProperty('--pui-card-shadow-rgb', `${color.r}, ${color.g}, ${color.b}`);
+}
+
+/**
+ * Configura la barra superior: modo flotante, transparencia y color.
+ *
+ * El CSS hace el trabajo pesado en `base.css`; aquí solo se publican el
+ * atributo `data-pui-header` y las variables. La transparencia se guarda como
+ * fracción (0 = opaca, 1 = cristal) y el color personalizado publica también el
+ * color de texto con mayor contraste para que un fondo claro siga siendo
+ * legible.
+ */
+function applyHeader(
+    root: HTMLElement,
+    floating: boolean | undefined,
+    transparency: number | undefined,
+    value: string | undefined
+): void {
+    root.dataset.puiHeader = floating === false ? 'off' : 'floating';
+    root.style.setProperty(
+        '--pui-header-transparency',
+        String(clamp(transparency ?? 30, 0, 100) / 100)
+    );
+
+    const color = parseHex(value);
+    root.dataset.puiHeaderColor = color ? 'custom' : 'auto';
+
+    if (!color) {
+        root.style.removeProperty('--pui-header-rgb');
+        root.style.removeProperty('--pui-header-fg');
+        return;
+    }
+
+    root.style.setProperty('--pui-header-rgb', `${color.r}, ${color.g}, ${color.b}`);
+    root.style.setProperty('--pui-header-fg', color.contrast);
 }
 
 /**

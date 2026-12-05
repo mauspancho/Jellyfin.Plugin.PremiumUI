@@ -159,6 +159,24 @@ public sealed class DesignOptions
     /// Empty means the plugin derives a shade from <see cref="BackgroundColor"/>.
     /// </summary>
     public string BackgroundGradientColor { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the top bar is detached from the
+    /// top edge, with rounded corners and a floating appearance.
+    /// </summary>
+    public bool HeaderFloating { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the top bar transparency (0-100). 0 is opaque and 100 is
+    /// fully transparent glass over the underlying content.
+    /// </summary>
+    public int HeaderTransparency { get; set; } = 30;
+
+    /// <summary>
+    /// Gets or sets the optional top bar color override in <c>#rrggbb</c>
+    /// format. Empty means the selected theme surface paints the bar.
+    /// </summary>
+    public string HeaderColor { get; set; } = string.Empty;
 }
 
 /// <summary>

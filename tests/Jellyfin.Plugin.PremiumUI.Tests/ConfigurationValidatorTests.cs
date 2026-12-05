@@ -26,6 +26,9 @@ public class ConfigurationValidatorTests
         Assert.False(result.Design.BackgroundGradient);
         Assert.Equal("bottom", result.Design.BackgroundGradientDirection);
         Assert.Equal(string.Empty, result.Design.BackgroundGradientColor);
+        Assert.True(result.Design.HeaderFloating);
+        Assert.Equal(30, result.Design.HeaderTransparency);
+        Assert.Equal(string.Empty, result.Design.HeaderColor);
         Assert.Equal(12, result.Home.ItemsPerSection);
         Assert.Equal(12, result.Home.RecommendationsCount);
         Assert.Equal(16, result.Home.RecentlyAddedCount);
@@ -288,7 +291,7 @@ public class ConfigurationValidatorTests
     public void Normalize_ClampsNumericRanges()    {
         var input = new PluginConfiguration
         {
-            Design = new DesignOptions { Transparency = -40, HeroHeight = 400, TransitionMs = 5000, HoverIntensity = 500 },
+            Design = new DesignOptions { Transparency = -40, HeroHeight = 400, TransitionMs = 5000, HoverIntensity = 500, HeaderTransparency = 300 },
             Home = new HomeOptions { ItemsPerSection = 500, RecommendationsCount = 1 },
             Performance = new PerformanceOptions { CacheMinutes = 0 }
         };
@@ -299,6 +302,7 @@ public class ConfigurationValidatorTests
         Assert.Equal(90, result.Design.HeroHeight);
         Assert.Equal(600, result.Design.TransitionMs);
         Assert.Equal(150, result.Design.HoverIntensity);
+        Assert.Equal(100, result.Design.HeaderTransparency);
         Assert.Equal(20, result.Home.ItemsPerSection);
         Assert.Equal(4, result.Home.RecommendationsCount);
         Assert.Equal(1, result.Performance.CacheMinutes);
@@ -424,6 +428,34 @@ public class ConfigurationValidatorTests
         var result = ConfigurationValidator.Normalize(input);
 
         Assert.Equal(expected, result.Design.BackgroundGradientColor);
+    }
+
+    [Theory]
+    [InlineData("#E6B45E", "#e6b45e")]
+    [InlineData("112233", "#112233")]
+    [InlineData("#abc", "#aabbcc")]
+    [InlineData("#GGGGGG", "")]
+    [InlineData("", "")]
+    [InlineData(null, "")]
+    public void Normalize_Design_HeaderColorIsValidHex(string? color, string expected)
+    {
+        var input = new PluginConfiguration { Design = new DesignOptions { HeaderColor = color! } };
+
+        var result = ConfigurationValidator.Normalize(input);
+
+        Assert.Equal(expected, result.Design.HeaderColor);
+    }
+
+    [Fact]
+    public void Normalize_Design_HeaderFloatingDefaultsToEnabled()
+    {
+        var enabled = ConfigurationValidator.Normalize(new PluginConfiguration
+        {
+            Design = new DesignOptions { HeaderFloating = false }
+        });
+
+        Assert.False(enabled.Design.HeaderFloating);
+        Assert.True(ConfigurationValidator.Normalize(null).Design.HeaderFloating);
     }
 
     [Theory]

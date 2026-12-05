@@ -227,6 +227,10 @@ El check "Recomendaciones" crea una fila propia del plugin (no reemplaza ninguna
 
 La sección "Marca" del panel sustituye el icono y el nombre que Jellyfin muestra en la barra superior. El icono se sube desde el propio panel y debe ser **cuadrado, 256 × 256 px**, en PNG, JPG o WebP (hasta 8 MB); la imagen se recorta al centro y se optimiza a WebP antes de guardarse. El nombre admite hasta 48 caracteres y sustituye al nombre del servidor. Dejar cualquiera de los dos vacío conserva el valor nativo. La marca se guarda en la configuración (`Branding.Logo` como data URL y `Branding.Title`), viaja en el bootstrap y se aplica al instante al guardar; un `MutationObserver` la reaplica si React vuelve a pintar la cabecera al navegar.
 
+### Barra superior flotante
+
+La subsección "Barra superior" del bloque Diseño despega la cabecera del borde superior: queda separada 12 px, con esquinas redondeadas, fondo semitransparente y desenfoque de cristal. La transparencia (0–100, 30 % por defecto) y el color son configurables; con el color desactivado se usa la superficie del tema y, si se elige uno propio, el texto de la barra calcula automáticamente su contraste (claro u oscuro). El plugin aumenta el espaciador nativo que Jellyfin coloca bajo la cabecera para que el contenido nunca quede tapado y el layout no se desplace. Al desactivar "Barra flotante" vuelve exactamente la barra fija nativa. Los valores se guardan como `Design.HeaderFloating`, `Design.HeaderTransparency` y `Design.HeaderColor`.
+
 ### Recién agregados
 
 Las filas nativas "Agregado recientemente en Películas" y "Agregado recientemente en Series" tienen su propio número de tarjetas. Jellyfin pide siempre 16 a `/Items/Latest`; el plugin eleva esa petición a 30 y oculta en el DOM el excedente con la clase `pui-card-trimmed`, sin borrar nodos. Por eso el ajuste "Tarjetas en agregado recientemente" (4–30, 16 por defecto) se aplica al instante desde el panel, tanto al bajar como al subir el número, y no afecta a los demás carruseles.
@@ -237,6 +241,9 @@ Las filas nativas "Agregado recientemente en Películas" y "Agregado recientemen
 |---|---|---|
 | Icono de la barra superior | PNG/JPG/WebP 256 × 256 px | Sustituye el icono de Jellyfin en la cabecera; se recorta al centro y se optimiza. Vacío conserva el nativo |
 | Nombre de la barra superior | texto de hasta 48 caracteres | Sustituye el nombre del servidor junto al icono. Vacío conserva el nombre nativo |
+| Barra flotante | activado/desactivado | Despega la cabecera del borde superior con esquinas redondeadas y sombra; al desactivarlo vuelve la barra fija nativa |
+| Transparencia de la barra | 0–100 | Alfa del fondo de la cabecera: 0 % opaca, 100 % cristal totalmente transparente |
+| Color de la barra | tema o `#rrggbb` | Tiñe solo la barra superior; el texto ajusta su contraste automáticamente |
 | Tema | `cinema`, `midnight`, `amoled`, `contrast`, `noir`, `aurora`, `ember` | Paleta completa: acento, superficies, bordes, radios, sombra y halo del hero |
 | Color de acento | tema o `#rrggbb` | Sustituye el acento del tema en bordes, botones e indicadores; el contraste del texto se calcula solo |
 | Color de la sombra | tema o `#rrggbb` | Tiñe la sombra de todas las tarjetas (Inicio, Bibliotecas, búsqueda, colecciones y Detalles) sin cambiar los desplazamientos ni el anillo del tema |

@@ -20,7 +20,10 @@ const config = {
         backgroundColor: '',
         backgroundGradient: false,
         backgroundGradientDirection: 'bottom',
-        backgroundGradientColor: ''
+        backgroundGradientColor: '',
+        headerFloating: true,
+        headerTransparency: 30,
+        headerColor: '#0e1118'
     },
     home: {
         enabled: true,
@@ -386,6 +389,11 @@ assert.equal(document.documentElement.dataset.puiMotion, 'full');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-accent'), '#7aa2ff');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-accent-contrast'), '#0b0b0b');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-accent-rgb'), '122, 162, 255');
+assert.equal(document.documentElement.dataset.puiHeader, 'floating');
+assert.equal(document.documentElement.dataset.puiHeaderColor, 'custom');
+assert.equal(document.documentElement.style.getPropertyValue('--pui-header-transparency'), '0.3');
+assert.equal(document.documentElement.style.getPropertyValue('--pui-header-rgb'), '14, 17, 24');
+assert.equal(document.documentElement.style.getPropertyValue('--pui-header-fg'), '#ffffff');
 assert.equal(
     document.documentElement.style.getPropertyValue('--pui-card-shadow-rgb'),
     '0, 0, 0',
@@ -943,6 +951,21 @@ assert.equal(
     'al quitar el logo se restaura el icono nativo'
 );
 assert.equal(brandLink.textContent.trim(), 'Arch', 'al quitar el nombre se restaura el nombre del servidor');
+
+// La barra puede volver al modo nativo y adoptar un color claro con texto
+// oscuro, sin tocar el resto de la configuración.
+config.design.headerFloating = false;
+config.design.headerTransparency = 100;
+config.design.headerColor = '#f5f5f5';
+window.PremiumUI.invalidate();
+await window.PremiumUI.refresh();
+await new Promise((resolve) => setTimeout(resolve, 300));
+
+assert.equal(document.documentElement.dataset.puiHeader, 'off');
+assert.equal(document.documentElement.dataset.puiHeaderColor, 'custom');
+assert.equal(document.documentElement.style.getPropertyValue('--pui-header-transparency'), '1');
+assert.equal(document.documentElement.style.getPropertyValue('--pui-header-rgb'), '245, 245, 245');
+assert.equal(document.documentElement.style.getPropertyValue('--pui-header-fg'), '#0b0b0b');
 
 assert.deepEqual(failures, [], 'no debe haber rechazos sin manejar');
 

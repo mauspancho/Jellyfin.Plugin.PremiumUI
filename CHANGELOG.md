@@ -424,3 +424,19 @@ Todas las versiones siguen `MAJOR.MINOR.PATCH.BUILD`, el formato de Jellyfin.
 
 - El icono se guarda dentro de la configuración como data URL optimizada; no se crean archivos sueltos ni se modifica Jellyfin Web.
 - Si React vuelve a pintar la cabecera al navegar, un `MutationObserver` reaplica el icono y el nombre sin parpadeos ni sondeos.
+
+## 0.32.0 — Barra superior flotante
+
+### Añadido
+
+- Nueva subsección "Barra superior" dentro de Diseño con tres controles: barra flotante, transparencia y color.
+- La cabecera se despega 12 px del borde superior, con esquinas redondeadas, sombra suave y fondo de cristal con desenfoque.
+- Transparencia configurable de 0 a 100 (30 % por defecto): 0 % deja la barra opaca y 100 % la convierte en cristal totalmente transparente.
+- Color de la barra configurable. Desactivado usa la superficie del tema; con un color propio el texto calcula automáticamente el contraste claro u oscuro.
+- El espaciador nativo que Jellyfin coloca bajo la cabecera crece lo mismo que la barra flotante, de modo que `main` empieza por debajo y el contenido no queda tapado.
+- Al desactivar "Barra flotante" se restauran exactamente la posición, el tamaño y el fondo nativos.
+
+### Notas
+
+- La transparencia y el color solo afectan a la barra superior; la transparencia general de superficies sigue siendo independiente.
+- Funciona sobre la cabecera React/MUI de Jellyfin 12.4 sin modificar Jellyfin Web.
