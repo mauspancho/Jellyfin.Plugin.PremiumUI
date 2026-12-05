@@ -8,6 +8,14 @@
     "category": "General",
     "versions": [
       {
+        "version": "0.32.1.0",
+        "changelog": "- Corregida la barra flotante en Peliculas y Series: al montarse el segundo toolbar la cabecera crece y tapaba la primera fila de tarjetas.\n- El espaciador ahora mide la altura real de la barra (48 px en Inicio, 96 px en bibliotecas) y se actualiza al navegar o redimensionar.\n- Se mantienen la transparencia, el color y las esquinas redondeadas configurables.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/mauspancho/Jellyfin.Plugin.PremiumUI/releases/download/v0.32.1/Jellyfin.PremiumUI_0.32.1.0.zip",
+        "checksum": "c233a0c53de5a8d3fa0b7de8c66faa05",
+        "timestamp": "2026-12-05T01:49:23Z"
+      },
+      {
         "version": "0.32.0.0",
         "changelog": "- Nueva subseccion \"Barra superior\" en Diseno: la cabecera se puede mostrar flotante, separada del borde superior y con esquinas redondeadas.\n- Transparencia de la barra configurable (0-100, 30 % por defecto) con fondo de cristal y desenfoque.\n- Color de la barra configurable; vacio usa la superficie del tema y el texto ajusta su contraste automaticamente.\n- El espaciador nativo crece con la barra para que el contenido nunca quede tapado; al desactivarla vuelve la barra fija nativa.",
         "targetAbi": "12.4.0.0",

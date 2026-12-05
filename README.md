@@ -229,7 +229,7 @@ La sección "Marca" del panel sustituye el icono y el nombre que Jellyfin muestr
 
 ### Barra superior flotante
 
-La subsección "Barra superior" del bloque Diseño despega la cabecera del borde superior: queda separada 12 px, con esquinas redondeadas, fondo semitransparente y desenfoque de cristal. La transparencia (0–100, 30 % por defecto) y el color son configurables; con el color desactivado se usa la superficie del tema y, si se elige uno propio, el texto de la barra calcula automáticamente su contraste (claro u oscuro). El plugin aumenta el espaciador nativo que Jellyfin coloca bajo la cabecera para que el contenido nunca quede tapado y el layout no se desplace. Al desactivar "Barra flotante" vuelve exactamente la barra fija nativa. Los valores se guardan como `Design.HeaderFloating`, `Design.HeaderTransparency` y `Design.HeaderColor`.
+La subsección "Barra superior" del bloque Diseño despega la cabecera del borde superior: queda separada 12 px, con esquinas redondeadas, fondo semitransparente y desenfoque de cristal. La transparencia (0–100, 30 % por defecto) y el color son configurables; con el color desactivado se usa la superficie del tema y, si se elige uno propio, el texto de la barra calcula automáticamente su contraste (claro u oscuro). El plugin mide la altura real de la cabecera con `ResizeObserver` (48 px en Inicio; 96 px en Películas y Series, donde Jellyfin monta un segundo toolbar) y ajusta el espaciador nativo para que el contenido nunca quede tapado, ni siquiera al cambiar de vista. Al desactivar "Barra flotante" vuelve exactamente la barra fija nativa. Los valores se guardan como `Design.HeaderFloating`, `Design.HeaderTransparency` y `Design.HeaderColor`.
 
 ### Recién agregados
 

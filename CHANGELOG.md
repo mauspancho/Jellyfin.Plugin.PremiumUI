@@ -440,3 +440,15 @@ Todas las versiones siguen `MAJOR.MINOR.PATCH.BUILD`, el formato de Jellyfin.
 
 - La transparencia y el color solo afectan a la barra superior; la transparencia general de superficies sigue siendo independiente.
 - Funciona sobre la cabecera React/MUI de Jellyfin 12.4 sin modificar Jellyfin Web.
+
+## 0.32.1 — Ajuste de la barra en Películas y Series
+
+### Corregido
+
+- En Películas y Series Jellyfin monta un segundo toolbar dentro de la cabecera (título, paginación y acciones) y la barra pasa de 48 a 96 px. El espaciador seguía midiendo 48 px, por lo que la barra se encimaba sobre la primera fila de tarjetas.
+- La altura de la barra ahora se mide con `ResizeObserver` y se publica en `--pui-header-height`; el espaciador se recalcula automáticamente al navegar, al montarse el segundo toolbar y al redimensionar la ventana.
+- Verificado en Inicio (48 px), Películas y Series (96 px), con una separación de 10 px entre la barra y la primera fila.
+
+### Notas
+
+- Sin sondeos: el observador solo reacciona cuando cambia el tamaño real de la cabecera.

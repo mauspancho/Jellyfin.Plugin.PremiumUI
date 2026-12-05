@@ -6,6 +6,7 @@ import './styles/library.css';
 import { ensureBootstrap } from './core/bootstrap';
 import { applyBranding, resetBranding } from './core/branding';
 import { applyDesign } from './core/config';
+import { applyHeaderLayout, resetHeaderLayout } from './core/headerLayout';
 import { onNavigate } from './core/router';
 import { mountDetails } from './details/details';
 import { mountHome } from './home/home';
@@ -17,7 +18,7 @@ import type { PremiumUiConfig, PremiumUiGlobal } from './types';
 // el parche debe existir antes de que se monte Inicio.
 installLatestLimitHook();
 
-const VERSION = '0.32.0';
+const VERSION = '0.32.1';
 const LIBRARY_PAGES = ['moviesPage', 'tvshowsPage'];
 
 let current: PremiumUiConfig | null = null;
@@ -31,6 +32,8 @@ function run(): void {
     if (!current?.enabled || !current.supported) {
         return;
     }
+
+    applyHeaderLayout();
 
     const home = document.querySelector<HTMLElement>('#indexPage.homePage');
     const details = document.querySelector<HTMLElement>('#itemDetailPage');
@@ -105,6 +108,7 @@ async function boot(force = false): Promise<void> {
             document.documentElement.dataset.puiHome = 'off';
             document.documentElement.dataset.puiDetails = 'off';
             resetBranding();
+            resetHeaderLayout();
             return;
         }
 
