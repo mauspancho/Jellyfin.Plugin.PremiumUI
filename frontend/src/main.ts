@@ -18,7 +18,7 @@ import type { PremiumUiConfig, PremiumUiGlobal } from './types';
 // el parche debe existir antes de que se monte Inicio.
 installLatestLimitHook();
 
-const VERSION = '0.32.1';
+const VERSION = '0.32.2';
 const LIBRARY_PAGES = ['moviesPage', 'tvshowsPage'];
 
 let current: PremiumUiConfig | null = null;

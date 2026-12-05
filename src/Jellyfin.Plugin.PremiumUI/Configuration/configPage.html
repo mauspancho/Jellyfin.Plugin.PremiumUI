@@ -229,6 +229,17 @@
                         <p class="premiumUiHint">Desactivado usa la superficie del tema. El texto de la barra ajusta su contraste automáticamente.</p>
                     </div>
                     <div class="premiumUiField">
+                        <label for="designHeaderBorder">Color del borde</label>
+                        <div class="premiumUiColorRow">
+                            <input type="color" id="designHeaderBorder" value="#e6b45e" aria-label="Color del borde de la barra superior">
+                            <label class="premiumUiToggle premiumUiToggleInline">
+                                <input type="checkbox" id="designHeaderBorderEnabled">
+                                <span>Personalizado</span>
+                            </label>
+                        </div>
+                        <p class="premiumUiHint">Borde de 2 px alrededor de la barra. Elige el mismo color de acento del banner principal para igualar su estilo. Desactivado usa el borde sutil del tema.</p>
+                    </div>
+                    <div class="premiumUiField">
                         <label for="designHeaderTransparency">Transparencia de la barra <output id="designHeaderTransparencyValue">30%</output></label>
                         <input type="range" id="designHeaderTransparency" min="0" max="100" step="1">
                         <p class="premiumUiHint">0% deja la barra opaca; 100% la convierte en cristal totalmente transparente.</p>
@@ -998,7 +1009,7 @@
             gap: 8px;
             margin: 0 4px 12px;
             padding: 8px 12px;
-            border: 1px solid var(--preview-header-border, rgba(255, 255, 255, 0.1));
+            border: 2px solid var(--preview-header-border, rgba(255, 255, 255, 0.1));
             border-radius: var(--preview-radius, 12px);
             background: var(--preview-header, rgba(14, 17, 24, 0.7));
             color: var(--preview-header-fg, #ffffff);
@@ -1246,6 +1257,7 @@
                 gradientDirection: 'bottom',
                 gradientColor: '',
                 headerColor: '',
+                headerBorderColor: '',
                 schemaVersion: 0,
                 logo: '',
                 studioNames: [],
@@ -1830,12 +1842,20 @@
                 // separación que aplicará el plugin.
                 var headerTransparency = intValue('designHeaderTransparency', 30, 0, 100) / 100;
                 var headerColor = state.headerColor || surfaceHex(theme);
+                var headerBorder = state.headerBorderColor
+                    ? hexToRgba(state.headerBorderColor, 1)
+                    : 'rgba(' + theme.border + ', ' + theme.borderAlpha + ')';
                 var headerCode = byId('designPreviewHeader');
                 preview.style.setProperty(
                     '--preview-header',
                     hexToRgba(headerColor, 1 - headerTransparency) || 'rgba(' + theme.surface + ', 0.7)'
                 );
                 preview.style.setProperty('--preview-header-fg', contrastColor(headerColor));
+                preview.style.setProperty('--preview-header-border', headerBorder);
+
+                if (state.headerBorderColor.length === 0) {
+                    setValue('designHeaderBorder', themeAccent());
+                }
                 if (headerCode) {
                     headerCode.setAttribute(
                         'data-floating',
@@ -1913,6 +1933,12 @@
                 setChecked('designHeaderColorEnabled', custom);
                 byId('designHeaderColor').disabled = !custom;
                 setValue('designHeaderColor', custom ? state.headerColor : '#0e1118');
+
+                var borderCustom = state.headerBorderColor.length > 0;
+                setChecked('designHeaderBorderEnabled', borderCustom);
+                byId('designHeaderBorder').disabled = !borderCustom;
+                setValue('designHeaderBorder', borderCustom ? state.headerBorderColor : themeAccent());
+
                 previewTheme();
             }
 
@@ -2075,6 +2101,7 @@
                 state.gradientDirection = design.BackgroundGradientDirection || 'bottom';
                 state.gradientColor = design.BackgroundGradientColor || '';
                 state.headerColor = design.HeaderColor || '';
+                state.headerBorderColor = design.HeaderBorderColor || '';
                 syncAccentControls();
                 syncShadowControls();
                 syncBackgroundControls();
@@ -2145,7 +2172,8 @@
                         BackgroundGradientColor: state.gradientColor,
                         HeaderFloating: byId('designHeaderFloating').checked,
                         HeaderTransparency: intValue('designHeaderTransparency', 30, 0, 100),
-                        HeaderColor: state.headerColor
+                        HeaderColor: state.headerColor,
+                        HeaderBorderColor: state.headerBorderColor
                     },
                     Home: {
                         HeroEnabled: byId('homeHeroEnabled').checked,
@@ -2394,6 +2422,19 @@
                 byId('designHeaderColorEnabled').addEventListener('change', function () {
                     state.headerColor = this.checked ? byId('designHeaderColor').value : '';
                     byId('designHeaderColor').disabled = !this.checked;
+                    previewTheme();
+                });
+
+                byId('designHeaderBorder').addEventListener('input', function () {
+                    if (state.headerBorderColor) {
+                        state.headerBorderColor = this.value;
+                        previewTheme();
+                    }
+                });
+
+                byId('designHeaderBorderEnabled').addEventListener('change', function () {
+                    state.headerBorderColor = this.checked ? byId('designHeaderBorder').value : '';
+                    byId('designHeaderBorder').disabled = !this.checked;
                     previewTheme();
                 });
 

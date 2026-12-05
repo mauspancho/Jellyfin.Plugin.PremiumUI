@@ -177,6 +177,12 @@ public sealed class DesignOptions
     /// format. Empty means the selected theme surface paints the bar.
     /// </summary>
     public string HeaderColor { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Gets or sets the optional top bar border color override in
+    /// <c>#rrggbb</c> format. Empty means the subtle theme border is used.
+    /// </summary>
+    public string HeaderBorderColor { get; set; } = string.Empty;
 }
 
 /// <summary>

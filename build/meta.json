@@ -6,7 +6,7 @@
   "owner": "mauspancho",
   "category": "General",
   "imageUrl": "https://raw.githubusercontent.com/mauspancho/Jellyfin.Plugin.PremiumUI/main/assets/cover.png",
-  "version": "0.32.1.0",
+  "version": "0.32.2.0",
   "targetAbi": "12.4.0.0",
   "framework": "net10.0",
   "status": "Active",
@@ -14,5 +14,5 @@
   "artifacts": [
     "Jellyfin.Plugin.PremiumUI.dll"
   ],
-  "changelog": "- Corregida la barra flotante en Peliculas y Series: al montarse el segundo toolbar la cabecera crece y tapaba la primera fila de tarjetas.\n- El espaciador ahora mide la altura real de la barra (48 px en Inicio, 96 px en bibliotecas) y se actualiza al navegar o redimensionar.\n- Se mantienen la transparencia, el color y las esquinas redondeadas configurables."
+  "changelog": "- Nuevo color de borde para la barra superior flotante, configurable desde Diseno > Barra superior.\n- El borde es de 2 px y puede igualarse con el color de acento del banner principal para mantener el mismo estilo.\n- Vacio usa el borde sutil del tema; se mantienen transparencia, color de fondo y altura dinamica en Peliculas y Series."
 }

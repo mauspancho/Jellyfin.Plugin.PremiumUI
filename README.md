@@ -229,7 +229,7 @@ La sección "Marca" del panel sustituye el icono y el nombre que Jellyfin muestr
 
 ### Barra superior flotante
 
-La subsección "Barra superior" del bloque Diseño despega la cabecera del borde superior: queda separada 12 px, con esquinas redondeadas, fondo semitransparente y desenfoque de cristal. La transparencia (0–100, 30 % por defecto) y el color son configurables; con el color desactivado se usa la superficie del tema y, si se elige uno propio, el texto de la barra calcula automáticamente su contraste (claro u oscuro). El plugin mide la altura real de la cabecera con `ResizeObserver` (48 px en Inicio; 96 px en Películas y Series, donde Jellyfin monta un segundo toolbar) y ajusta el espaciador nativo para que el contenido nunca quede tapado, ni siquiera al cambiar de vista. Al desactivar "Barra flotante" vuelve exactamente la barra fija nativa. Los valores se guardan como `Design.HeaderFloating`, `Design.HeaderTransparency` y `Design.HeaderColor`.
+La subsección "Barra superior" del bloque Diseño despega la cabecera del borde superior: queda separada 12 px, con esquinas redondeadas, fondo semitransparente y desenfoque de cristal. La transparencia (0–100, 30 % por defecto), el color de fondo y el color del borde son configurables; con el color desactivado se usa la superficie del tema y, si se elige uno propio, el texto de la barra calcula automáticamente su contraste (claro u oscuro). El borde mide 2 px, igual que el banner principal, y puede pintarse con el mismo color de acento del hero para mantener el estilo. El plugin mide la altura real de la cabecera con `ResizeObserver` (48 px en Inicio; 96 px en Películas y Series, donde Jellyfin monta un segundo toolbar) y ajusta el espaciador nativo para que el contenido nunca quede tapado, ni siquiera al cambiar de vista. Al desactivar "Barra flotante" vuelve exactamente la barra fija nativa. Los valores se guardan como `Design.HeaderFloating`, `Design.HeaderTransparency`, `Design.HeaderColor` y `Design.HeaderBorderColor`.
 
 ### Recién agregados
 
@@ -244,6 +244,7 @@ Las filas nativas "Agregado recientemente en Películas" y "Agregado recientemen
 | Barra flotante | activado/desactivado | Despega la cabecera del borde superior con esquinas redondeadas y sombra; al desactivarlo vuelve la barra fija nativa |
 | Transparencia de la barra | 0–100 | Alfa del fondo de la cabecera: 0 % opaca, 100 % cristal totalmente transparente |
 | Color de la barra | tema o `#rrggbb` | Tiñe solo la barra superior; el texto ajusta su contraste automáticamente |
+| Color del borde de la barra | tema o `#rrggbb` | Borde de 2 px; elige el acento del banner para igualar su estilo. Desactivado usa el borde sutil del tema |
 | Tema | `cinema`, `midnight`, `amoled`, `contrast`, `noir`, `aurora`, `ember` | Paleta completa: acento, superficies, bordes, radios, sombra y halo del hero |
 | Color de acento | tema o `#rrggbb` | Sustituye el acento del tema en bordes, botones e indicadores; el contraste del texto se calcula solo |
 | Color de la sombra | tema o `#rrggbb` | Tiñe la sombra de todas las tarjetas (Inicio, Bibliotecas, búsqueda, colecciones y Detalles) sin cambiar los desplazamientos ni el anillo del tema |

@@ -23,7 +23,8 @@ const config = {
         backgroundGradientColor: '',
         headerFloating: true,
         headerTransparency: 30,
-        headerColor: '#0e1118'
+        headerColor: '#0e1118',
+        headerBorderColor: '#5eead4'
     },
     home: {
         enabled: true,
@@ -394,6 +395,8 @@ assert.equal(document.documentElement.dataset.puiHeaderColor, 'custom');
 assert.equal(document.documentElement.dataset.puiHeaderContrast, 'light');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-transparency'), '0.3');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-rgb'), '14, 17, 24');
+assert.equal(document.documentElement.dataset.puiHeaderBorder, 'custom');
+assert.equal(document.documentElement.style.getPropertyValue('--pui-header-border'), '#5eead4');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-fg'), '#ffffff');
 assert.equal(
     document.documentElement.style.getPropertyValue('--pui-card-shadow-rgb'),
@@ -958,6 +961,7 @@ assert.equal(brandLink.textContent.trim(), 'Arch', 'al quitar el nombre se resta
 config.design.headerFloating = false;
 config.design.headerTransparency = 100;
 config.design.headerColor = '#f5f5f5';
+config.design.headerBorderColor = '';
 window.PremiumUI.invalidate();
 await window.PremiumUI.refresh();
 await new Promise((resolve) => setTimeout(resolve, 300));
@@ -967,6 +971,8 @@ assert.equal(document.documentElement.dataset.puiHeaderColor, 'custom');
 assert.equal(document.documentElement.dataset.puiHeaderContrast, 'dark');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-transparency'), '1');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-rgb'), '245, 245, 245');
+assert.equal(document.documentElement.dataset.puiHeaderBorder, 'auto');
+assert.equal(document.documentElement.style.getPropertyValue('--pui-header-border'), '');
 assert.equal(document.documentElement.style.getPropertyValue('--pui-header-fg'), '#0b0b0b');
 
 assert.deepEqual(failures, [], 'no debe haber rechazos sin manejar');

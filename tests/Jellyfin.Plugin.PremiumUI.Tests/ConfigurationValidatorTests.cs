@@ -29,6 +29,7 @@ public class ConfigurationValidatorTests
         Assert.True(result.Design.HeaderFloating);
         Assert.Equal(30, result.Design.HeaderTransparency);
         Assert.Equal(string.Empty, result.Design.HeaderColor);
+        Assert.Equal(string.Empty, result.Design.HeaderBorderColor);
         Assert.Equal(12, result.Home.ItemsPerSection);
         Assert.Equal(12, result.Home.RecommendationsCount);
         Assert.Equal(16, result.Home.RecentlyAddedCount);
@@ -444,6 +445,22 @@ public class ConfigurationValidatorTests
         var result = ConfigurationValidator.Normalize(input);
 
         Assert.Equal(expected, result.Design.HeaderColor);
+    }
+
+    [Theory]
+    [InlineData("#5EEAD4", "#5eead4")]
+    [InlineData("112233", "#112233")]
+    [InlineData("#abc", "#aabbcc")]
+    [InlineData("#GGGGGG", "")]
+    [InlineData("", "")]
+    [InlineData(null, "")]
+    public void Normalize_Design_HeaderBorderColorIsValidHex(string? color, string expected)
+    {
+        var input = new PluginConfiguration { Design = new DesignOptions { HeaderBorderColor = color! } };
+
+        var result = ConfigurationValidator.Normalize(input);
+
+        Assert.Equal(expected, result.Design.HeaderBorderColor);
     }
 
     [Fact]

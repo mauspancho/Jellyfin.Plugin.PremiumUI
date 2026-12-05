@@ -202,7 +202,8 @@ public static class ConfigurationValidator
             BackgroundGradientColor = NormalizeColor(source.BackgroundGradientColor),
             HeaderFloating = source.HeaderFloating,
             HeaderTransparency = Clamp(source.HeaderTransparency, 0, 100),
-            HeaderColor = NormalizeColor(source.HeaderColor)
+            HeaderColor = NormalizeColor(source.HeaderColor),
+            HeaderBorderColor = NormalizeColor(source.HeaderBorderColor)
         };
     }
 

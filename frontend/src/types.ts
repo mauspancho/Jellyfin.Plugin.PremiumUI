@@ -14,6 +14,7 @@ export interface DesignConfig {
     headerFloating?: boolean;
     headerTransparency?: number;
     headerColor?: string;
+    headerBorderColor?: string;
 }
 
 export interface StudioCollection {

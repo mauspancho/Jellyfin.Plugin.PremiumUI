@@ -32,7 +32,13 @@ export function applyDesign(config: PremiumUiConfig): void {
 
     applyAccent(root, design.accentColor);
     applyShadowColor(root, design.shadowColor);
-    applyHeader(root, design.headerFloating, design.headerTransparency, design.headerColor);
+    applyHeader(
+        root,
+        design.headerFloating,
+        design.headerTransparency,
+        design.headerColor,
+        design.headerBorderColor
+    );
     applyBackgroundColor(
         root,
         design.backgroundColor,
@@ -83,7 +89,7 @@ function applyShadowColor(root: HTMLElement, value: string | undefined): void {
 }
 
 /**
- * Configura la barra superior: modo flotante, transparencia y color.
+ * Configura la barra superior: modo flotante, transparencia, color y borde.
  *
  * El CSS hace el trabajo pesado en `base.css`; aquí solo se publican el
  * atributo `data-pui-header` y las variables. La transparencia se guarda como
@@ -95,13 +101,23 @@ function applyHeader(
     root: HTMLElement,
     floating: boolean | undefined,
     transparency: number | undefined,
-    value: string | undefined
+    value: string | undefined,
+    borderValue: string | undefined
 ): void {
     root.dataset.puiHeader = floating === false ? 'off' : 'floating';
     root.style.setProperty(
         '--pui-header-transparency',
         String(clamp(transparency ?? 30, 0, 100) / 100)
     );
+
+    const border = parseHex(borderValue);
+    root.dataset.puiHeaderBorder = border ? 'custom' : 'auto';
+
+    if (border) {
+        root.style.setProperty('--pui-header-border', border.hex);
+    } else {
+        root.style.removeProperty('--pui-header-border');
+    }
 
     const color = parseHex(value);
     root.dataset.puiHeaderColor = color ? 'custom' : 'auto';

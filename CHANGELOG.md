@@ -452,3 +452,12 @@ Todas las versiones siguen `MAJOR.MINOR.PATCH.BUILD`, el formato de Jellyfin.
 ### Notas
 
 - Sin sondeos: el observador solo reacciona cuando cambia el tamaño real de la cabecera.
+
+## 0.32.2 — Color del borde de la barra
+
+### Añadido
+
+- Nueva opción "Color del borde" en Diseño → Barra superior, con selector de color y modo personalizado.
+- El borde de la barra pasa a 2 px (igual que el banner principal) y se puede pintar con el mismo acento del hero para mantener el estilo.
+- Desactivado usa el borde sutil del tema; al activarlo se guarda en `Design.HeaderBorderColor`.
+- La vista previa del panel muestra el borde elegido.

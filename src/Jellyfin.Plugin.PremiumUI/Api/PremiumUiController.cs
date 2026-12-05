@@ -236,7 +236,8 @@ public sealed class PremiumUiController : ControllerBase
                 normalized.Design.BackgroundGradientColor,
                 normalized.Design.HeaderFloating,
                 normalized.Design.HeaderTransparency,
-                normalized.Design.HeaderColor),
+                normalized.Design.HeaderColor,
+                normalized.Design.HeaderBorderColor),
             Home: new HomeBootstrapDto(
                 Enabled: normalized.General.EnableHome,
                 HeroEnabled: normalized.Home.HeroEnabled,
@@ -322,6 +323,7 @@ public sealed record BrandingBootstrapDto(
 /// <param name="HeaderFloating">Whether the top bar floats detached from the top edge.</param>
 /// <param name="HeaderTransparency">Top bar transparency percentage (0-100).</param>
 /// <param name="HeaderColor">Optional top bar color override (#rrggbb), empty for the theme surface.</param>
+/// <param name="HeaderBorderColor">Optional top bar border color override (#rrggbb), empty for the theme border.</param>
 public sealed record DesignBootstrapDto(
     [property: JsonPropertyName("theme")] string Theme,
     [property: JsonPropertyName("transparency")] int Transparency,
@@ -337,7 +339,8 @@ public sealed record DesignBootstrapDto(
     [property: JsonPropertyName("backgroundGradientColor")] string BackgroundGradientColor,
     [property: JsonPropertyName("headerFloating")] bool HeaderFloating,
     [property: JsonPropertyName("headerTransparency")] int HeaderTransparency,
-    [property: JsonPropertyName("headerColor")] string HeaderColor);
+    [property: JsonPropertyName("headerColor")] string HeaderColor,
+    [property: JsonPropertyName("headerBorderColor")] string HeaderBorderColor);
 
 /// <summary>
 /// Home options for the frontend.

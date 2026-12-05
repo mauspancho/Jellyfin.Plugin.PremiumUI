@@ -15,7 +15,7 @@ public class BootstrapContractTests
             "12.4.0.0",
             true,
             true,
-            new DesignBootstrapDto("cinema", 55, 68, "medium", 220, 125, "#7aa2ff", "#000000", "#101820", true, "radial-top", "#22d3ee", true, 30, "#0e1118"),
+            new DesignBootstrapDto("cinema", 55, 68, "medium", 220, 125, "#7aa2ff", "#000000", "#101820", true, "radial-top", "#22d3ee", true, 30, "#0e1118", "#5eead4"),
             new HomeBootstrapDto(
                 true,
                 true,
@@ -53,6 +53,7 @@ public class BootstrapContractTests
         Assert.True(root.GetProperty("design").GetProperty("headerFloating").GetBoolean());
         Assert.Equal(30, root.GetProperty("design").GetProperty("headerTransparency").GetInt32());
         Assert.Equal("#0e1118", root.GetProperty("design").GetProperty("headerColor").GetString());
+        Assert.Equal("#5eead4", root.GetProperty("design").GetProperty("headerBorderColor").GetString());
         Assert.Equal(68, root.GetProperty("design").GetProperty("heroHeight").GetInt32());
         Assert.Equal(125, root.GetProperty("design").GetProperty("hoverIntensity").GetInt32());
         Assert.Equal("random", root.GetProperty("home").GetProperty("heroSource").GetString());
